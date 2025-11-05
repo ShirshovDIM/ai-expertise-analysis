@@ -1,50 +1,93 @@
+# 3D Retopology Expertise Analyzer
 
+### **📝 Understanding This Project**
 
-### **📝 Understanding the Power of This Project**
-Imagine being able to **decode the essence of a video**—not just frame by frame, but capturing its **story, emotions, and context**—without ever connecting to the internet. 
+This is a specialized video analysis tool focused on **evaluating 3D game-ready modeling and retopology expertise** in video content such as tutorials, talks, and demonstrations.
 
-This project does exactly that.
+Built on top of [ai-powered-video-analyzer](https://github.com/arashsajjadi/ai-powered-video-analyzer), this fork combines powerful AI models for video analysis with a comprehensive domain-specific vocabulary of 3D retopology terms to automatically assess the expertise level of speakers.
 
-It brings together the **best AI models** in **object detection, image captioning, speech recognition, and audio event detection**—all running **locally** on your personal computer.
+**What makes this unique?**
 
-With this tool, a **documentary becomes a narrated masterpiece**, a **silent clip finds its meaning**, and a **conversation in a foreign language becomes readable text**. All of this happens **offline, using AI directly on your machine**.
+- Analyzes **3D modeling tutorial videos** to determine expertise level (beginner, intermediate, advanced)
+- Detects and counts **75+ retopology concepts** across 13 specialized categories
+- Recognizes terminology from **Blender, Maya, 3ds Max, ZBrush**, and other 3D tools
+- Identifies discussion of **topology best practices** and common problems
+- Generates **structured expertise reports** with detailed concept analysis
+- Works **completely offline** for privacy and independence
 
-Let’s break down why this matters:
+**Use cases:**
 
-- **Ever watched a video and wished you could instantly get a summary?** 
-- **Ever needed to process a large collection of footage but had no time to sit through everything?** 
-- **Ever wanted a tool that works **without cloud servers**, ensuring **total privacy**?**  
-
-With **this project**, a **fighter jet documentary**, a **comedic skit**, or even an **experiment in extreme weather conditions** can be summarized **intelligently**, capturing the details that matter.
-
-It doesn’t just **describe what’s happening**; it **understands the video’s story**.
+- **Evaluate tutorial quality** before watching lengthy videos
+- **Assess speaker expertise** for hiring or collaboration
+- **Catalog video libraries** by technical depth
+- **Research retopology education** and terminology usage
+- **Track learning progression** across multiple videos
 
 ---
 
 ## 📌 **Key Features**
-✅ **Fully Offline** – No internet required after initial model downloads.  
-✅ **Object Detection** – Identifies objects with **YOLO**.  
-✅ **Scene Description** – Generates image captions with **BLIP**.  
-✅ **Speech Transcription** – Converts spoken words into text with **Whisper**.  
-✅ **Audio Event Detection** – Recognizes **sounds, music, and environmental noises** using **PANNs**.  
-✅ **AI Summarization** – Uses **powerful LLMs (via Ollama)** to create **meaningful, human-like video summaries**.  
-✅ **Graphical User Interface (GUI)** – Simple and intuitive **Tkinter-based** interface.  
-✅ **Supports Multiple Languages** – Works in **English, Persian, and more**.  
+
+### Core Video Analysis
+✅ **Fully Offline** – No internet required after initial model downloads
+✅ **Speech Transcription** – Converts spoken words into text with **Whisper**
+✅ **Scene Description** – Generates image captions with **BLIP**
+✅ **Object Detection** – Identifies objects with **YOLO**
+✅ **Audio Event Detection** – Recognizes sounds using **PANNs**
+✅ **AI Summarization** – Uses **LLMs (via Ollama)** to create retopology-focused summaries
+✅ **Multi-language Support** – Transcription in English, Persian, and more
+
+### 3D Retopology Expertise Analysis
+✅ **Domain-Specific Vocabulary** – 75 concepts across 13 categories (topology primitives, edge loops, tools, etc.)
+✅ **Automatic Expertise Classification** – Beginner, Intermediate, or Advanced
+✅ **Concept Detection** – Identifies mentions of edge loops, support loops, shrinkwrap, ZRemesher, etc.
+✅ **Section Coverage Analysis** – Tracks coverage across organic, hard-surface, and tool-specific topics
+✅ **Structured JSON Reports** – Detailed metrics and statistics for programmatic access
+✅ **Comprehensive Testing** – 18 unit tests covering all analysis scenarios
+✅ **Easy Customization** – YAML-based vocabulary for easy extension
+
+### User Interface
+✅ **Graphical User Interface (GUI)** – Simple and intuitive **Tkinter-based** interface
+✅ **Detailed Logging** – Complete processing logs for debugging and analysis
+✅ **Multiple Output Formats** – Text reports, JSON data, annotated videos  
 
 ---
 
-## 🚀 **Installation Guide**
-### 1️⃣ Install Required Packages
+## 🚀 **Quick Start**
 
-#### Using Pip:
-```bash
-pip install -r pip_requirements.txt
-```
+### Prerequisites
+- Python 3.8+
+- GPU with CUDA support (recommended for faster processing)
+- ~20GB disk space for AI models
 
-#### Using Conda:
+### Installation
+
+#### 1️⃣ Install Python Dependencies
+
+Using Conda (recommended):
 ```bash
 conda install --file conda_requirements.txt
+pip install pyyaml  # For retopology vocabulary loading
 ```
+
+Using Pip:
+```bash
+pip install -r pip_requirements.txt
+pip install pyyaml
+```
+
+Note: The `pip_requirements.txt` file may need to be created. Essential packages include:
+- torch, torchvision
+- opencv-python
+- ultralytics (YOLO)
+- transformers (BLIP)
+- openai-whisper
+- panns-inference
+- moviepy
+- librosa, soundfile
+- pillow
+- pytesseract
+- ollama
+- pyyaml
 
 ---
 
@@ -101,22 +144,62 @@ Automatically downloaded when used.
 
 ---
 
-## 🎬 **How to Use the Video Analyzer**
-### **Option 1: Run via GUI (Recommended)**
+## 🎬 **How to Use the 3D Retopology Expertise Analyzer**
+
+### **Run via GUI (Recommended)**
 ```bash
 python video_processing_gui.py
 ```
-- 📁 **Load a video**
-- 🗣️ **Choose transcription language**
-- 🔮 **Pick an AI model for summarization**
-- ▶ **Click "Start Processing"**
 
-### **Option 2: Run via CLI (Command Line Mode)**
+**Steps:**
+1. 📁 **Load a video** – Select a 3D modeling/retopology tutorial or talk
+2. 🗣️ **Choose transcription language** – Auto-detect or select specific language
+3. 🔮 **Pick an AI model for summarization** – Choose from available Ollama models
+4. ⚙️ **Configure options** – Set sample rate, choose to save annotated video
+5. ▶️ **Click "Start Processing"** – Sit back and wait for analysis
+
+**Output Files:**
+- `report.txt` – Complete analysis including expertise section
+- `expertise_report.json` – Structured JSON with all metrics
+- `video_description.txt` – LLM narrative focused on retopology expertise
+- `video_processing.log` – Detailed processing log
+- `[video]_annotated.mp4` – Annotated video with captions (if enabled)
+
+### **Run Tests**
+Verify the installation and expertise analysis:
 ```bash
-python video_processing.py --video path/to/video.mp4 --save
+python test_retopology_expertise.py
 ```
 
+All 18 tests should pass, confirming:
+- ✓ Lexicon loads correctly (75 concepts, 337 keywords)
+- ✓ Expertise classification works (beginner/intermediate/advanced)
+- ✓ JSON reports are generated properly
+- ✓ Multiple text sources combine correctly
 
+
+
+---
+
+## 📚 **Project Structure**
+
+```
+├── video_processing_gui.py       # Main GUI application (modified with expertise analysis)
+├── retopology_dict.yaml          # Domain vocabulary (75 concepts, 337 variants)
+├── retopology_lexicon.py         # Vocabulary loader and manager
+├── expertise_analysis.py         # Expertise classification engine
+├── test_retopology_expertise.py  # Unit tests (18 test cases)
+├── RETOPOLOGY_EXPERTISE.md       # Detailed documentation
+├── README.md                     # This file
+└── conda_requirements.txt        # Package dependencies
+```
+
+**Key Files:**
+- `retopology_dict.yaml` – Single source of truth for 3D retopology vocabulary
+- `expertise_analysis.py` – Core analysis logic and scoring heuristics
+- `RETOPOLOGY_EXPERTISE.md` – Complete technical documentation
+
+For detailed technical information, see **[RETOPOLOGY_EXPERTISE.md](RETOPOLOGY_EXPERTISE.md)**.
 
 ---
 
@@ -128,90 +211,107 @@ python video_processing.py --video path/to/video.mp4 --save
 ---
 
 ## 🔍 **How This Works (Step-by-Step)**
-1️⃣ **Extracts audio** from the video.  
-2️⃣ **Transcribes speech** using Whisper.  
-3️⃣ **Detects objects** using YOLO.  
-4️⃣ **Generates captions** using BLIP.  
-5️⃣ **Identifies sound events** using PANNs.  
-6️⃣ **Summarizes the video** using LLM (via Ollama).  
-7️⃣ **Creates a final annotated video and text report**.  
+
+### Video Processing Pipeline
+1️⃣ **Extracts audio** from the video
+2️⃣ **Transcribes speech** using Whisper (multilingual)
+3️⃣ **Generates captions** for key frames using BLIP
+4️⃣ **Detects objects** using YOLO (optional)
+5️⃣ **Identifies sound events** using PANNs (optional)
+
+### Expertise Analysis Pipeline
+6️⃣ **Loads retopology vocabulary** from YAML (75 concepts, 337 variants)
+7️⃣ **Analyzes transcript & captions** for retopology concepts
+8️⃣ **Counts concept occurrences** by canonical ID
+9️⃣ **Calculates section coverage** across 13 topic areas
+🔟 **Determines expertise level** using heuristic rules
+1️⃣1️⃣ **Generates structured reports** in text and JSON formats
+
+### LLM Summarization
+1️⃣2️⃣ **Summarizes with context** using Ollama LLM focused on retopology expertise
 
 ---
 
-## 💡 **Why This Matters**
-### **Not Just a Description – A True AI Narrative**
-This tool **doesn’t just list objects** in a video—it **understands the context** and **summarizes the story behind it**.
+## 💡 **Why Focus on Retopology?**
 
-For example, instead of saying:
+**Retopology** is a critical but often overlooked skill in 3D game-ready asset creation. The quality of topology directly impacts:
 
-> *"A plane is in the sky."*
+- **Animation & Deformation** – Proper edge loops enable clean character animation
+- **Real-time Performance** – Optimized poly count for game engines
+- **Visual Quality** – Clean topology prevents shading artifacts
+- **UV Mapping & Texturing** – Good topology makes unwrapping easier
+- **Normal Map Baking** – Clean low-poly cages produce better normal maps
 
-It could summarize:
+### The Challenge
 
-> *"The F-35 Lightning II is seen performing aerial maneuvers, showcasing its speed, stealth, and cutting-edge avionics."*
+Assessing retopology expertise is difficult:
+- **Time-consuming** – Tutorials can be 1-4 hours long
+- **Inconsistent quality** – Hard to gauge depth before watching
+- **Scattered knowledge** – Terms vary by tool (Blender vs Maya vs ZBrush)
+- **Mixed skill levels** – Videos often don't clearly indicate target audience
 
-Instead of just describing actions:
+### The Solution
 
-> *"A teacher and student are talking."*
-
-It could recognize humor and say:
-
-> *"A comedic skit unfolds as a student playfully challenges his teacher, using modern technology as a witty response to traditional education."*
-
-Instead of **adding fictional details** to an experiment:
-
-> *"A person is holding a glass."*
-
-It would **describe the scene realistically** and say:
-
-> *"A person stands in a snowy landscape, holding a glass of hot water. As they throw the water into the freezing air, fine mist and ice crystals form instantly, demonstrating the Mpemba effect in extreme cold."*
-
-However, **AI isn’t perfect**—one model mistakenly **detected a dog in the scene**, even though there wasn’t one! This highlights how **AI can sometimes misinterpret visuals**, but it is constantly improving in accuracy.
-
-This means **richer, more meaningful insights**—whether you're analyzing a **documentary**, a **funny video**, or a **scientific experiment**—while also showing the challenges of AI **understanding complex scenes perfectly**.
+This tool automatically:
+- **Classifies expertise level** in seconds instead of hours
+- **Identifies specific concepts** discussed (edge loops, shrinkwrap, ZRemesher, etc.)
+- **Reveals topic coverage** (organic vs hard-surface, tools used)
+- **Enables search & filtering** of video libraries by expertise metrics
 
 ---
 
 ## 🤝 **Contributing**
-This project is **open-source**.  
-Want to improve it? **Fork the repo, contribute, or suggest features!**  
+
+Contributions are welcome! Areas for improvement:
+
+- **Vocabulary expansion** – Add more concepts to `retopology_dict.yaml`
+- **Better heuristics** – Improve expertise classification logic
+- **New features** – Context-aware analysis, temporal tracking, etc.
+- **Bug fixes** – Report issues and submit PRs
+- **Documentation** – Improve guides and examples
 
 ---
 
 ## 📜 **License**
-Licensed under the **MIT License**.
+
+Licensed under the **MIT License** (same as upstream project).
 
 ---
 
 ## 🙌 **Acknowledgments**
-Thanks to:
-- **Ultralytics** (YOLO)
-- **OpenAI** (Whisper)
-- **Salesforce** (BLIP)
-- **Hugging Face** (Model Hosting)
-- **Ollama** (On-device LLMs)
-- **Dr. Mark Eramian** and the **Image Lab in the Department of Computer Science at the University of Saskatchewan**, where I have had the opportunity to deepen my knowledge in computer vision.  
-  His mentorship has not only shaped my technical understanding of the field but has also guided me in approaching research with integrity, critical thinking, and a strong ethical foundation.
 
+### Upstream Project
+This project is a specialized fork of **[ai-powered-video-analyzer](https://github.com/arashsajjadi/ai-powered-video-analyzer)** by **Arash Sajjadi**.
 
+The original project provides the foundation for video processing, model integration, and GUI. This fork adds domain-specific retopology expertise analysis on top of that excellent base.
 
----
+### AI Models & Tools
+- **[Ultralytics](https://github.com/ultralytics/ultralytics)** – YOLO object detection
+- **[OpenAI](https://github.com/openai/whisper)** – Whisper speech recognition
+- **[Salesforce](https://github.com/salesforce/BLIP)** – BLIP image captioning
+- **[Hugging Face](https://huggingface.co/)** – Model hosting and transformers
+- **[Ollama](https://ollama.com/)** – Local LLM inference
+- **[PANNs](https://github.com/qiuqiangkong/audioset_tagging_cnn)** – Audio event detection
 
-### **✨ Final Thoughts**
-This is **not just a video processing tool**—it’s a **local AI-powered storytelling engine**.
-
-🚀 **Turn your raw videos into AI-generated narratives.**  
-🔒 **Keep your data private.**  
-🧠 **Understand your videos like never before.**  
+### Research & Mentorship
+Special thanks to **Dr. Mark Eramian** and the **Image Lab at the University of Saskatchewan** for their contributions to computer vision research and education.
 
 ---
 
-## 👤 **Credits**
-This project was developed by **Arash Sajjadi** as part of a **home research initiative** to explore the capabilities of AI in **video understanding, transcription, and summarization**—all while keeping everything **offline** and private.
+### **✨ About This Fork**
 
-📌 Connect with me on **[LinkedIn](https://www.linkedin.com/in/arash-sajjadi/)**.
+This specialized fork focuses on **3D retopology expertise analysis** for game-ready asset creation. While the upstream project is a general-purpose video analyzer, this version:
 
------
+- ✅ Detects 75+ retopology-specific concepts
+- ✅ Classifies expertise levels automatically
+- ✅ Provides structured JSON reports
+- ✅ Supports multiple 3D tools (Blender, Maya, Max, ZBrush)
+- ✅ Includes comprehensive test suite
+
+**Use the original project** if you need general video analysis.
+**Use this fork** if you're analyzing 3D modeling/retopology content.
+
+---
 
 ## 📖 References
 For more details on the AI models used in this project, see:

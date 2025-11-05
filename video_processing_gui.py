@@ -30,6 +30,10 @@ import time
 import base64
 import ollama  # Requires the ollama Python package
 
+# --- 3D Retopology Expertise Analysis Modules ---
+from retopology_lexicon import load_retopology_lexicon
+from expertise_analysis import ExpertiseAnalyzer
+
 # --- Dynamic Path Setup (for Dockerization / cross-platform) ---
 if platform.system() == "Windows":
     pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
@@ -228,6 +232,15 @@ free_gpu_memory()
 logging.info("Loading PANNs audio detection model...")
 panns_model = AudioTagging(checkpoint_path=PANN_MODEL_PATH)
 free_gpu_memory()
+
+logging.info("Loading 3D Retopology Expertise Analyzer...")
+try:
+    expertise_analyzer = ExpertiseAnalyzer()
+    logging.info("✓ Expertise Analyzer loaded with %d concepts", len(expertise_analyzer.lexicon.concepts))
+except Exception as e:
+    logging.error("Error loading Expertise Analyzer: %s", str(e))
+    expertise_analyzer = None
+
 print_hardware_usage()
 
 # --- Modified LLM Integration Functions ---
@@ -264,7 +277,12 @@ def ollama_summarize_report(report_file, model):
     clean_text = clean_report(report_text)
     prompt = (
         '''
-        You are an expert video content summarizer. Generate a cohesive, engaging, and concise narrative summary (less than 100 words) of the video based on the following report. Do not include timestamps, technical details, or model names—write in plain, natural language.
+        You are an expert in 3D game-ready modeling and retopology. Analyze the following video report and provide a concise narrative summary (less than 150 words) that:
+        1. Evaluates the speaker's level of 3D retopology expertise
+        2. Highlights key retopology concepts and techniques mentioned (edge loops, topology flow, quad topology, etc.)
+        3. Notes any discussion of good or bad topology practices
+        4. Assesses whether this is beginner, intermediate, or advanced content
+        Write in plain, natural language without timestamps or technical jargon.
         '''
     )
     summary = call_ollama(prompt, clean_text, model=model)
@@ -407,6 +425,7 @@ def process_video(video_path, sample_rate=1, draw_boxes=True, save_video=False, 
 
     processed_frame_count = 0
     frame_idx = 0
+    all_captions = []  # Collect all BLIP captions for expertise analysis
     while True:
         ret, frame = cap.read()
         if not ret:
@@ -469,6 +488,10 @@ def process_video(video_path, sample_rate=1, draw_boxes=True, save_video=False, 
         except Exception as e:
             logging.error("Error generating BLIP caption: %s", str(e))
             caption = None
+
+        # Collect caption for expertise analysis
+        if caption:
+            all_captions.append(caption)
 
         # --- Build Log Line (only include non-N/A fields in plain language) ---
         log_fields = []
@@ -534,6 +557,72 @@ def process_video(video_path, sample_rate=1, draw_boxes=True, save_video=False, 
 
     logging.info("Final Audio Transcription: %s", audio_transcript)
     logging.info("Final Detected Audio Events: %s", audio_events)
+
+    # --- 3D Retopology Expertise Analysis ---
+    if expertise_analyzer:
+        try:
+            logging.info("Analyzing 3D retopology expertise...")
+            expertise_report = expertise_analyzer.analyze_text(
+                transcript=audio_transcript,
+                captions=all_captions,
+                summary=""
+            )
+
+            # Log and display results
+            logging.info("=" * 60)
+            logging.info("3D RETOPOLOGY EXPERTISE ANALYSIS")
+            logging.info("=" * 60)
+            logging.info("Expertise Level: %s", expertise_report.expertise_level.upper())
+            logging.info("Unique Concepts: %d", expertise_report.unique_concepts)
+            logging.info("Total Mentions: %d", expertise_report.total_mentions)
+            logging.info("Basic Concepts: %d", expertise_report.basic_concepts_count)
+            logging.info("Advanced Concepts: %d", expertise_report.advanced_concepts_count)
+
+            if expertise_report.top_concepts:
+                logging.info("\nTop 5 Concepts:")
+                for concept_id, count in expertise_report.top_concepts[:5]:
+                    concept = expertise_analyzer.lexicon.get_concept(concept_id)
+                    section = concept.section if concept else "unknown"
+                    logging.info("  - %s (%s): %d", concept_id, section, count)
+
+            if expertise_report.top_sections:
+                logging.info("\nTop 5 Sections by Coverage:")
+                for section_name, coverage in expertise_report.top_sections[:5]:
+                    percentage = coverage * 100
+                    logging.info("  - %s: %.1f%%", section_name, percentage)
+
+            logging.info("=" * 60)
+
+            # Save expertise report as JSON
+            expertise_json_path = "expertise_report.json"
+            expertise_analyzer.save_report(expertise_report, expertise_json_path)
+            logging.info("Expertise report saved as %s", expertise_json_path)
+
+            # Append expertise summary to main report
+            with open(report_filename, "a", encoding="utf-8") as rpt:
+                rpt.write("\n\n")
+                rpt.write("=" * 60 + "\n")
+                rpt.write("3D RETOPOLOGY EXPERTISE ANALYSIS\n")
+                rpt.write("=" * 60 + "\n")
+                rpt.write(f"Expertise Level: {expertise_report.expertise_level.upper()}\n")
+                rpt.write(f"Unique Concepts: {expertise_report.unique_concepts}\n")
+                rpt.write(f"Total Mentions: {expertise_report.total_mentions}\n")
+                rpt.write(f"Basic Concepts: {expertise_report.basic_concepts_count}\n")
+                rpt.write(f"Advanced Concepts: {expertise_report.advanced_concepts_count}\n")
+                rpt.write("\nTop 5 Concepts:\n")
+                for concept_id, count in expertise_report.top_concepts[:5]:
+                    concept = expertise_analyzer.lexicon.get_concept(concept_id)
+                    section = concept.section if concept else "unknown"
+                    rpt.write(f"  - {concept_id} ({section}): {count}\n")
+                rpt.write("\nTop 5 Sections by Coverage:\n")
+                for section_name, coverage in expertise_report.top_sections[:5]:
+                    percentage = coverage * 100
+                    rpt.write(f"  - {section_name}: {percentage:.1f}%\n")
+
+        except Exception as e:
+            logging.error("Error in expertise analysis: %s", str(e))
+    else:
+        logging.warning("Expertise Analyzer not available, skipping expertise analysis.")
 
     # --- Ollama Summarization Feature (using user-selected model) ---
     desc_file = generate_video_description()

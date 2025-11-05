@@ -1,0 +1,517 @@
+# 3D Game-Ready Modeling and Retopology Vocabulary
+# This YAML file defines the canonical vocabulary for analyzing
+# retopology expertise in 3D artist videos and tutorials.
+
+topology_primitives:
+  - id: vertex
+    variants:
+      - vertex
+      - vert
+      - verts
+      - vertices
+      - point
+      - points
+  - id: edge
+    variants:
+      - edge
+      - edges
+      - line
+      - lines
+  - id: face
+    variants:
+      - face
+      - faces
+      - poly
+      - polygon
+      - polygons
+      - polys
+  - id: quad
+    variants:
+      - quad
+      - quads
+      - quadrilateral
+      - four-sided
+      - 4-sided
+  - id: triangle
+    variants:
+      - triangle
+      - triangles
+      - tri
+      - tris
+      - three-sided
+      - 3-sided
+  - id: ngon
+    variants:
+      - ngon
+      - n-gon
+      - ngons
+      - n-gons
+      - multi-sided
+  - id: wireframe
+    variants:
+      - wireframe
+      - wire frame
+      - mesh wireframe
+      - topology view
+
+loops_and_flow:
+  - id: edge_loop
+    variants:
+      - edge loop
+      - edge loops
+      - loop
+      - loops
+      - loop of edges
+      - edgeloop
+      - edgeloops
+  - id: edge_ring
+    variants:
+      - edge ring
+      - edge rings
+      - ring selection
+      - ring
+      - rings
+  - id: edge_flow
+    variants:
+      - edge flow
+      - flow
+      - topology flow
+      - mesh flow
+      - flow lines
+  - id: support_loop
+    variants:
+      - support loop
+      - support loops
+      - supporting loop
+      - supporting loops
+      - support edge loop
+      - crease loop
+  - id: termination_loop
+    variants:
+      - termination loop
+      - termination
+      - loop termination
+      - ending loop
+  - id: loop_reduction
+    variants:
+      - loop reduction
+      - reducing loops
+      - loop merge
+      - merging loops
+
+quality_and_resolution:
+  - id: quad_topology
+    variants:
+      - quad topology
+      - all quads
+      - quad-based
+      - quad mesh
+      - quad-only
+  - id: tri_topology
+    variants:
+      - tri topology
+      - triangulated
+      - triangle mesh
+      - tri mesh
+  - id: poly_count
+    variants:
+      - poly count
+      - polycount
+      - polygon count
+      - face count
+      - tri count
+      - triangle count
+  - id: low_poly
+    variants:
+      - low poly
+      - lowpoly
+      - low-poly
+      - low resolution
+      - low-res
+      - game resolution
+  - id: high_poly
+    variants:
+      - high poly
+      - highpoly
+      - high-poly
+      - high resolution
+      - high-res
+      - sculpt resolution
+  - id: topology_density
+    variants:
+      - topology density
+      - mesh density
+      - polygon density
+      - resolution
+      - detail level
+  - id: even_distribution
+    variants:
+      - even distribution
+      - even spacing
+      - uniform distribution
+      - uniform topology
+      - evenly distributed
+
+bad_topology_patterns:
+  - id: pinching
+    variants:
+      - pinching
+      - pinched
+      - pinched topology
+      - pinch
+      - vertices pinching
+  - id: stretching
+    variants:
+      - stretching
+      - stretched
+      - stretched polygons
+      - stretched topology
+      - stretch
+  - id: poles
+    variants:
+      - pole
+      - poles
+      - n-pole
+      - 3-pole
+      - 5-pole
+      - 6-pole
+      - multi-pole
+      - star point
+  - id: shading_artifacts
+    variants:
+      - shading artifacts
+      - shading artifact
+      - shading issues
+      - shading problems
+      - render artifacts
+      - visual artifacts
+  - id: non_manifold
+    variants:
+      - non-manifold
+      - non manifold
+      - non-manifold geometry
+      - manifold errors
+  - id: overlapping_geometry
+    variants:
+      - overlapping geometry
+      - overlapping faces
+      - z-fighting
+      - coincident faces
+      - overlaps
+  - id: flipped_normals
+    variants:
+      - flipped normals
+      - inverted normals
+      - reversed normals
+      - normal issues
+      - inside-out faces
+
+retopo_operations_and_tools:
+  - id: retopology
+    variants:
+      - retopology
+      - retopo
+      - retopologize
+      - retopologizing
+      - re-topology
+      - re-topo
+  - id: retopo_cage
+    variants:
+      - retopo cage
+      - retopology cage
+      - cage
+      - low poly cage
+  - id: shrinkwrap
+    variants:
+      - shrinkwrap
+      - shrink wrap
+      - shrinkwrap modifier
+      - surface projection
+      - project to surface
+  - id: snapping
+    variants:
+      - snapping
+      - snap to surface
+      - surface snapping
+      - snap
+      - vertex snapping
+  - id: knife_tool
+    variants:
+      - knife tool
+      - knife
+      - cut tool
+      - edge knife
+      - loop cut
+  - id: extrude
+    variants:
+      - extrude
+      - extrusion
+      - extruding
+      - pull out
+  - id: inset
+    variants:
+      - inset
+      - inset faces
+      - face inset
+      - insetting
+  - id: bevel
+    variants:
+      - bevel
+      - beveling
+      - chamfer
+      - edge bevel
+      - vertex bevel
+  - id: bridge
+    variants:
+      - bridge
+      - bridge edges
+      - bridge loops
+      - bridging
+      - connect edges
+  - id: fill
+    variants:
+      - fill
+      - grid fill
+      - face fill
+      - filling holes
+      - hole fill
+  - id: merge_vertices
+    variants:
+      - merge vertices
+      - merge verts
+      - vertex merge
+      - weld vertices
+      - collapse
+  - id: dissolve
+    variants:
+      - dissolve
+      - dissolve edges
+      - dissolve vertices
+      - remove edge
+  - id: subdivide
+    variants:
+      - subdivide
+      - subdivision
+      - subdividing
+      - add resolution
+
+uv_and_baking_context:
+  - id: uv_mapping
+    variants:
+      - uv mapping
+      - uv unwrap
+      - unwrapping
+      - uvs
+      - texture coordinates
+  - id: uv_seams
+    variants:
+      - uv seams
+      - seams
+      - seam placement
+      - uv cuts
+  - id: uv_islands
+    variants:
+      - uv islands
+      - uv island
+      - texture islands
+      - uv shells
+  - id: normal_baking
+    variants:
+      - normal baking
+      - bake normals
+      - normal map
+      - normal mapping
+      - baking normals
+  - id: ao_baking
+    variants:
+      - ao baking
+      - ambient occlusion
+      - ao map
+      - bake ao
+  - id: texture_baking
+    variants:
+      - texture baking
+      - baking textures
+      - bake
+      - baking maps
+
+organic_topology_patterns:
+  - id: facial_topology
+    variants:
+      - facial topology
+      - face topology
+      - facial loops
+      - face loops
+      - face retopo
+  - id: muscle_flow
+    variants:
+      - muscle flow
+      - muscle topology
+      - anatomy flow
+      - muscle loops
+  - id: joint_topology
+    variants:
+      - joint topology
+      - elbow topology
+      - knee topology
+      - joint loops
+      - deformation areas
+  - id: cylindrical_topology
+    variants:
+      - cylindrical topology
+      - cylinder
+      - tube topology
+      - arm topology
+      - leg topology
+
+hard_surface_topology:
+  - id: panel_loop
+    variants:
+      - panel loop
+      - panel loops
+      - panel lines
+      - panel cuts
+  - id: edge_control
+    variants:
+      - edge control
+      - sharp edges
+      - hard edges
+      - controlled edges
+      - edge definition
+  - id: floaters
+    variants:
+      - floaters
+      - floating geometry
+      - floating geo
+      - float details
+  - id: boolean_cleanup
+    variants:
+      - boolean cleanup
+      - boolean result
+      - clean booleans
+      - boolean mesh
+  - id: mechanical_topology
+    variants:
+      - mechanical topology
+      - mechanical retopo
+      - hard surface
+      - hard surface modeling
+
+blender_specific_retopo:
+  - id: retopoflow
+    variants:
+      - retopoflow
+      - retopo flow addon
+      - retopo flow
+  - id: f2_addon
+    variants:
+      - f2 addon
+      - f2
+      - f2 fill
+  - id: poly_build
+    variants:
+      - poly build
+      - poly build tool
+      - polybuilding
+  - id: shrinkwrap_modifier
+    variants:
+      - shrinkwrap modifier
+      - blender shrinkwrap
+  - id: snap_to_face
+    variants:
+      - snap to face
+      - face snapping
+      - snap face project
+
+maya_specific_retopo:
+  - id: quad_draw
+    variants:
+      - quad draw
+      - quad draw tool
+      - quaddraw
+      - maya quad draw
+  - id: make_live
+    variants:
+      - make live
+      - live surface
+      - maya make live
+  - id: modeling_toolkit
+    variants:
+      - modeling toolkit
+      - maya modeling toolkit
+      - modeling tools
+
+max_specific_retopo:
+  - id: graphite_modeling
+    variants:
+      - graphite modeling
+      - graphite tools
+      - 3ds max graphite
+  - id: retopology_tools
+    variants:
+      - retopology tools
+      - max retopo tools
+  - id: freeform
+    variants:
+      - freeform
+      - freeform modeling
+
+zbrush_specific_retopo:
+  - id: zremesher
+    variants:
+      - zremesher
+      - z remesher
+      - zbrush remesh
+      - auto retopo
+  - id: topology_brush
+    variants:
+      - topology brush
+      - zbrush topology
+      - topo brush
+  - id: decimation_master
+    variants:
+      - decimation master
+      - decimate
+      - decimation
+      - reduce polycount
+
+other_tools_and_pipeline_terms:
+  - id: marmoset_toolbag
+    variants:
+      - marmoset
+      - marmoset toolbag
+      - toolbag
+  - id: substance_painter
+    variants:
+      - substance painter
+      - substance
+      - painter
+  - id: game_engine
+    variants:
+      - game engine
+      - unreal
+      - unity
+      - engine
+      - game-ready
+      - game ready
+  - id: pbr_workflow
+    variants:
+      - pbr
+      - pbr workflow
+      - physically based rendering
+      - pbr textures
+  - id: lod_levels
+    variants:
+      - lod
+      - lods
+      - level of detail
+      - lod levels
+      - lod0
+      - lod1
+  - id: optimization
+    variants:
+      - optimization
+      - optimize
+      - optimizing
+      - performance
+      - efficient topology
