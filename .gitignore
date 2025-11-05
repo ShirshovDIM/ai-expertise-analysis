@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Test outputs
+expertise_report.json
+test_expertise_report.json
+
+# Video processing outputs
+report.txt
+video_description.txt
+video_processing.log
+*_annotated.mp4
+temp_audio.wav
+temp_proc_audio.wav
+audio_for_video.wav
+annotated_temp.mp4
+
+# Model files
+*.pth
+*.pt
+yolo11x.pt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
